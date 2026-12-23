@@ -38,6 +38,8 @@ async function boot(store) {
   const w = dom.window; liveWins.push(w);
   w.Element.prototype.scrollIntoView = function () {};
   w.alert = () => {}; w.confirm = () => true;
+  // Default device: a wide touch screen (wide table). Phone and Mac tests override this.
+  w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   w.__errs = []; w.addEventListener('error', e => w.__errs.push(e.message));
   if (store) for (const k in store) w.localStorage.setItem(k, store[k]);
   w.eval(js);
@@ -1116,6 +1118,14 @@ const isoOf = str => { const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(str); return m
     // a long list keeps every number (scrolls sideways) and the circle styling exists
     const css = require('fs').readFileSync(require('path').join(__dirname, 'style.css'), 'utf8');
     if (!/\.task-number-nav:not\(\[hidden\]\)\{[^}]*overflow-x:auto/.test(css) || !/\.task-number\{[^}]*border-radius:50%[^}]*\}/.test(css) || !/\.task-number\.active\{[^}]*background/.test(css) || !/gap:12px/.test(css)) throw new Error('circle / gap / scroll / selected styles missing');
+    if (w.__errs.length) throw new Error(w.__errs[0]);
+  });
+  await ta('Mac layout: mouse devices get the phone layout, and every phone @media rule matches the script query', async () => {
+    const q = '(max-width:680px), (hover:hover) and (pointer:fine)';
+    if (!js.includes('matchMedia("' + q + '")')) throw new Error('script query');
+    if (/@media \(max-width:680px\)\s*\{/.test(css) || !css.includes('@media ' + q)) throw new Error('style query');
+    const w = await boot(); w.matchMedia = m => ({ matches: m === q, addListener() {}, removeListener() {}, addEventListener() {} });
+    clickNav(w, /^Time$/); if (w.document.getElementById('taskSwipeNav').hidden && w.document.getElementById('taskNumberNav').hidden && !w.document.querySelector('.empty-state-cell')) throw new Error('not in phone layout');
     if (w.__errs.length) throw new Error(w.__errs[0]);
   });
   await ta('Time page numbers: 60 tasks in one Space give 1..60; empty Time page hides the list; wide screens do not use it', async () => {

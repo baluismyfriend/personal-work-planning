@@ -261,3 +261,8 @@ No security-sensitive code changed (still no innerHTML / network APIs); the full
 
 ## Update: Spacetime tap target (164 tests)
 - Lookup logic only; the text-only fallback is used for opening a task and never for deleting or editing.
+
+## Update: Mac layout (187 tests)
+
+- Devices with a mouse or trackpad now use the phone layout in a centred column (style.css, one media query string in script.js). Display only; no data or CSP change.
+- Tests: the default test device is now a wide touch screen; one Mac layout test added.

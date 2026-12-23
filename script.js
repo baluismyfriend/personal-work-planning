@@ -1967,7 +1967,7 @@
   var currentTaskIndexBySheet = newMap();
 
   function isMobileWidth() {
-    return window.matchMedia && window.matchMedia("(max-width:680px)").matches;
+    return window.matchMedia && window.matchMedia("(max-width:680px), (hover:hover) and (pointer:fine)").matches;
   }
 
   function isSingleTaskSwipeMode(sheet) {

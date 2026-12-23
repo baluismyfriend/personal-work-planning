@@ -575,7 +575,7 @@ div.summary-task-link{
    a wide, fixed-column grid into a stack of labeled cards - one card per
    row, one labeled field per line - so nothing needs to be scrolled
    sideways or squinted at on a narrow screen. */
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .site-header{
     /* The logo sits high again. iOS blurs a strip at the top of the screen, so the lotus
        (top of the logo) is drawn thicker and brighter to stay clear through that blur. */
@@ -959,7 +959,7 @@ div.summary-task-link{
   padding:9px 12px;
 }
 .btn[hidden]{display:none;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.week-day-header-row{
     display:block;
     background:rgba(251,113,133,.12);
@@ -983,7 +983,7 @@ div.summary-task-link{
   color:#1e3a8a;
   border-left:4px solid #3b82f6;
 }
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.week-day-header-row.week-day-today{
     background:linear-gradient(100deg,rgba(59,130,246,.24),rgba(100,116,139,.24));
     box-shadow:inset 4px 0 0 #3b82f6;
@@ -1023,13 +1023,13 @@ div.summary-task-link{
 }
 .week-radio:hover{background:#fecaca;}
 .week-radio:active{background:#dc2626;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.week-row > td[data-col="Date/Day"] .due-date-input{width:96px !important;}
 }
 
 /* TimesX7: Times text is display-only (tap opens the task on Times) */
 .week-times-link{font-weight:500;white-space:normal;word-break:break-word;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.week-row .week-times-link{font-size:12.5px;line-height:1.25;padding:4px 6px;min-height:24px;}
 }
 
@@ -1051,7 +1051,7 @@ div.week-times-link,
   background:rgba(251,113,133,.08);
 }
 .summary-date-input{flex:0 0 auto;width:112px !important;min-width:112px;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.summary-status-row{
     margin:6px 0 0 !important;
     padding:0 !important;
@@ -1095,7 +1095,7 @@ div.week-times-link,
   padding:2px 12px 0;
   color:var(--muted);
 }
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.summary-task-row{
     margin-bottom:3px !important;
     padding:5px 10px !important;
@@ -1127,7 +1127,7 @@ div.week-times-link,
   border:1px solid rgba(100,116,139,.20);
   border-radius:8px;
 }
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .summary-task-text{
     flex:1 1 0;
     background:rgba(255,255,255,.65);
@@ -1155,7 +1155,7 @@ div.week-times-link,
   background:rgba(100,116,139,.06);
   border:1px solid rgba(100,116,139,.16);
 }
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .summary-task-text{
     background:rgba(100,116,139,.06);
     border:1px solid rgba(100,116,139,.16);
@@ -1209,7 +1209,7 @@ div.week-times-link,
   font-weight:800;
   color:#475569;
 }
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .summary-status-cell{
     text-transform:uppercase !important;
     color:#475569 !important;
@@ -1220,7 +1220,7 @@ div.week-times-link,
 /* Spacetime status titles: a clearer blue */
 .data-table tr.summary-status-row > td.summary-status-cell,
 .summary-status-cell{color:#2563eb;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .summary-status-cell{color:#2563eb !important;}
 }
 
@@ -1256,7 +1256,7 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
 .data-table tr.week-day-header-row.summary-space-title > td.week-day-header{border-radius:12px;}
 
 /* Spacetime on the phone: labelled "Defined time on" / "Times" cells like TimesX7 */
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.summary-task-row{
     display:flex !important;
     flex-wrap:nowrap;
@@ -1316,7 +1316,7 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
 }
 
 /* Spacetime date field: same size as the one on TimesX7 */
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.summary-task-row .summary-date-input{
     font-size:12.5px !important;
     padding:4px 6px !important;
@@ -1338,7 +1338,7 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
 .quick-list-radio::after{content:none;display:none;}
 .quick-list-radio:hover{background:#fecaca;}
 .quick-list-radio:active{background:#dc2626;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .quick-list-radio{width:16px;height:16px;}
 }
 
@@ -1362,7 +1362,7 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
 }
 .space-toggle:hover{background:rgba(100,116,139,.22);}
 .data-table tr.roadmap-row.roadmap-collapsed > td:not([data-col="Space"]){display:none !important;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .space-line-label{
     display:block;
     flex:0 0 auto;
@@ -1405,7 +1405,7 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
   margin:0 6px 0 0;
 }
 .space-line > .cell-editable{flex:1 1 0;min-width:0;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .space-toggle{margin-right:2px;}
   .space-line-label{margin-right:8px;}
   .data-table tr.roadmap-row{padding-left:6px !important;}
@@ -1422,7 +1422,7 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
   position:relative;
   top:-1px;
 }
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .space-line-label{margin-right:14px;}
 }
 
@@ -1453,12 +1453,12 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
 .space-toggle::before{left:5px;width:10px;top:50%;height:2px;margin-top:-1px;}
 .space-toggle::after{top:5px;height:10px;left:50%;width:2px;margin-left:-1px;}
 .space-toggle[aria-expanded="true"]::after{display:none;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .space-toggle{margin:0 -3px 0 -5px;}
 }
 
 /* Spaces: label optically centred with the + and the name box; a little gap after the + */
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .space-line-label{position:relative;top:1px;}
   .space-toggle{margin:0 1px 0 -5px;}
 }
@@ -1467,7 +1467,7 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
 .space-toggle{top:-2px;}
 
 /* Spaces: title nudged up to line up with the + */
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .space-line-label{top:-1px;}
 }
 
@@ -1485,13 +1485,13 @@ div.week-times-link.summary-task-text[class*="space-color-"]{border-right:4px so
 .space-dates[hidden]{display:none;}
 .space-date-item{white-space:nowrap;}
 .data-table tr.roadmap-row:not(.roadmap-collapsed) .space-dates{display:none;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .space-line-label{flex:0 0 38px;width:38px;}
   .space-dates{margin-left:68px;}
 }
 
 /* Spaces (collapsed): slimmer tiles so more fit on one screen */
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.roadmap-row.roadmap-collapsed{
     padding:3px 6px !important;
     margin-bottom:4px !important;
@@ -1553,7 +1553,7 @@ body.order-mode .drag-handle:active{cursor:grabbing;color:var(--text);}
   margin-right:14px;
 }
 .summary-space-head-row .cell-editable.space-box{flex:1 1 0;min-width:0;cursor:pointer;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.summary-space-head-row{
     padding:3px 6px !important;
     margin:0 0 4px !important;
@@ -1581,7 +1581,7 @@ body.order-mode .drag-handle:active{cursor:grabbing;color:var(--text);}
 
 /* Spacetime: Began / Ends dates under the Space name (lined up with the name box) */
 .summary-space-head-row .space-dates{margin:3px 0 1px 70px;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .summary-space-head-row .space-dates{margin-left:70px;}
 }
 
@@ -1614,7 +1614,7 @@ body.order-mode .drag-handle:active{cursor:grabbing;color:var(--text);}
 }
 .week-dt .week-dt-time{flex:1 1 auto;width:100%;padding-left:6px;}
 .week-dt .week-dt-time::placeholder{color:rgba(100,116,139,.5);}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.week-row > td[data-col="Date/Day"] .week-dt{flex:0 0 auto;width:74px;}
   .data-table tr.week-row .week-dt input{font-size:12.5px;padding-top:4px;padding-bottom:4px;}
   /* iOS zooms in on focused fields under 16px */
@@ -1635,7 +1635,7 @@ html{overflow-x:hidden;max-width:100%;}
 /* Title: the Lotus logo (rose-coloured brush lettering) instead of text */
 .brand-text h1{line-height:0;margin:0;}
 .brand-logo{display:block;height:68px;width:auto;max-width:100%;margin:0 auto;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .brand-logo{height:54px;}
 }
 
@@ -1649,7 +1649,7 @@ html{overflow-x:hidden;max-width:100%;}
 .week-space-line .space-line-label{flex:0 0 72px;width:72px;white-space:nowrap;margin-right:14px;}
 .week-space-line .space-dates,
 .week-space-line.summary-space-head-row .space-dates{margin-left:104px;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .week-space-line .space-line-label{flex:0 0 72px;width:72px;}
   .week-space-line .space-dates,
   .week-space-line.summary-space-head-row .space-dates{margin-left:104px;}
@@ -1657,7 +1657,7 @@ html{overflow-x:hidden;max-width:100%;}
 
 /* Time page (phone): numbered circles (1, 2, 3 ...) for the tasks of the Space on screen */
 .task-number-nav{display:none;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .task-number-nav:not([hidden]){
     display:flex;
     align-items:center;
@@ -1759,7 +1759,7 @@ html,body{height:100%;overflow:hidden;}
 .app{height:100%;min-height:0;overflow:hidden;}
 .site-header{position:fixed;top:0;left:0;right:0;z-index:600;}
 .content{padding-top:calc(var(--header-h) + 8px);}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .content{padding-top:calc(var(--header-h) + 6px);}
 }
 
@@ -1773,9 +1773,17 @@ html,body{height:100%;overflow:hidden;}
 .data-table tr.star-add-row > td.star-add-cell{display:block;border:none;padding:2px 8px 8px 40px;background:transparent;}
 .data-table tr.star-add-row > td::before{content:none !important;display:none !important;}
 .star-add-btn{padding:6px 14px;font-size:13px;}
-@media (max-width:680px){
+@media (max-width:680px), (hover:hover) and (pointer:fine){
   .data-table tr.star-add-row{padding:0 !important;margin:0 0 4px !important;}
   .data-table tr.star-add-row > td.star-add-cell{padding:2px 6px 6px 34px !important;width:auto !important;}
 }
 
 .floating-add[hidden]{display:none !important;}
+
+/* Mac / desktop (mouse or trackpad): the iPhone layout in a centred, phone-width column */
+@media (hover:hover) and (pointer:fine) and (min-width:431px){
+  .app{max-width:430px;margin:0 auto;background:#f8fafc;box-shadow:0 0 40px rgba(15,23,42,.18);}
+  .site-header,.task-swipe-nav,.task-number-nav:not([hidden]){left:calc(50% - 215px);right:calc(50% - 215px);}
+  .floating-add{right:calc(50% - 199px);}
+  .backup-prompt{width:406px;}
+}

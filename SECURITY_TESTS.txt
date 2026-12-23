@@ -145,6 +145,7 @@ PASS  Spacetime page: each Space in a day is a line like the Spaces page (+ | "S
 PASS  Spacetime page: no Space strip on the task boxes, delete radio in the Space colour
 PASS  Spacetime: editing a task on Time (Space, text or date) replaces its row at once - no old copy left until Refresh; the typed time moves with it; Refresh gives the same rows
 PASS  Time page (phone): no Back/Next buttons and no count; numbered circles 1..N for the tasks of the Space on screen; tapping a number shows that task; selected number is highlighted
+PASS  Mac layout: mouse devices get the phone layout, and every phone @media rule matches the script query
 PASS  Time page numbers: 60 tasks in one Space give 1..60; empty Time page hides the list; wide screens do not use it
 PASS  iPhone fixes: primary buttons keep colour/text in hover+active+focus; no auto-zoom (viewport maximum-scale=1); page position is reset after typing and on page change
 PASS  Fixed header: header is position:fixed with a solid background, the page is locked (no bounce), content starts below the measured header height
@@ -164,7 +165,7 @@ PASS  BackIn/NextIn wrap on NoSpace: 1 of 10 -> BackIn = 10 of 10 -> 9 of 10 -> 
 PASS  BackIn/NextIn wrap: the item shown actually changes (last item shown after BackIn from first)
 PASS  BackIn/NextIn disabled only when there is nothing to move to (0 or 1 items)
 PASS  Finger swipes still stop at the ends (no wraparound); only the buttons wrap
-      (fuzz: 78 imports accepted, 72 rejected)
+      (fuzz: 76 imports accepted, 74 rejected)
 PASS  Fuzz: 150 randomly type-confused/poisoned imports -> no crash, no pollution, storage always reloadable
 PASS  Every image the app ships (logo, icons) is a PNG with only IHDR/PLTE/tRNS/IDAT/IEND chunks (no C2PA/EXIF/text)
 PASS  Shipped images are small (logo <20KB, icons <40KB each)
@@ -186,4 +187,4 @@ PASS  Stars: a stale saved filter on the old flat list cannot hide stars on the 
 PASS  Stars: "+ Add star" hands focus to the NEW star text box (keyboard helper first, removed after); "+ Add Star" focuses the group name
 PASS  Add button per page: Spaces "+ Add Space", Time "+ Add Time", Stars "+ Add Star" (group line: "+ Add planet"); hidden on Times and Spacetime
 
-186 passed, 0 failed
+187 passed, 0 failed
