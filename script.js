@@ -2933,6 +2933,30 @@
   // "Time Zero on" (blank when empty). Opens the calendar on tap, cannot
   // go past the Space's Life Ends, and writes the date back to the same
   // row on the Times page so the dates stay in sync.
+  // Mac date pickers have no Reset button (the iPhone's does), so mouse
+  // devices get one under each filled date (CSS hides it on touch screens).
+  function withDateReset(input, clear) {
+    var wrap = document.createElement("div");
+    wrap.className = "date-wrap";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "date-reset";
+    btn.textContent = "Reset";
+    btn.hidden = !input.value;
+    btn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    btn.addEventListener("keydown", function (e) { e.stopPropagation(); });
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      clear();
+      saveWorkbook();
+      renderTable();
+    });
+    input.addEventListener("change", function () { btn.hidden = !input.value; });
+    wrap.appendChild(input);
+    wrap.appendChild(btn);
+    return wrap;
+  }
+
   function buildSummaryDateInput(row) {
     var input = document.createElement("input");
     input.type = "text";
@@ -3001,7 +3025,12 @@
       input.readOnly = true;
       input.value = dateOnlyOf(row._date);
     });
-    return input;
+    return withDateReset(input, function () {
+      var dr = dailyRow();
+      if (!dr) return;
+      dr["Time Zero on"] = "";
+      row._date = "";
+    });
   }
 
   function buildSummaryTaskRow(row, sourceIdx, taskNumber) {
@@ -3720,7 +3749,10 @@
       input.value = row[col] || "";
     });
 
-    return input;
+    return withDateReset(input, function () {
+      row[col] = "";
+      if (sheet.name === "Road Map - Pending") row["Life span"] = roadMapDuration(row["Life began"], row["Life Ends"]);
+    });
   }
 
   // The stored value keeps the weekday ("Thu, 09/24/2026") so existing
