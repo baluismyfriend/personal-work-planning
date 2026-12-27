@@ -2933,28 +2933,17 @@
   // "Time Zero on" (blank when empty). Opens the calendar on tap, cannot
   // go past the Space's Life Ends, and writes the date back to the same
   // row on the Times page so the dates stay in sync.
-  // Mac date pickers have no Reset button (the iPhone's does), so mouse
-  // devices get one under each filled date (CSS hides it on touch screens).
+  // Mac date pickers have no Reset (the iPhone's does): with a date box
+  // selected, the Delete key clears it.
   function withDateReset(input, clear) {
-    var wrap = document.createElement("div");
-    wrap.className = "date-wrap";
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "date-reset";
-    btn.textContent = "Reset";
-    btn.hidden = !input.value;
-    btn.addEventListener("mousedown", function (e) { e.preventDefault(); });
-    btn.addEventListener("keydown", function (e) { e.stopPropagation(); });
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
+    input.addEventListener("keydown", function (e) {
+      if ((e.key !== "Backspace" && e.key !== "Delete") || e.repeat) return;
+      e.preventDefault();
       clear();
       saveWorkbook();
       renderTable();
     });
-    input.addEventListener("change", function () { btn.hidden = !input.value; });
-    wrap.appendChild(input);
-    wrap.appendChild(btn);
-    return wrap;
+    return input;
   }
 
   function buildSummaryDateInput(row) {

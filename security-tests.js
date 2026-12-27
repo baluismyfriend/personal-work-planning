@@ -1128,11 +1128,11 @@ const isoOf = str => { const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(str); return m
     clickNav(w, /^Time$/); if (w.document.getElementById('taskSwipeNav').hidden && w.document.getElementById('taskNumberNav').hidden && !w.document.querySelector('.empty-state-cell')) throw new Error('not in phone layout');
     if (w.__errs.length) throw new Error(w.__errs[0]);
   });
-  await ta('Date Reset: clears the stored date and updates Life span', async () => {
+  await ta('Date Delete key: clears the stored date and updates Life span', async () => {
     const w = await boot(); const g = wbOf(w);
     sheetOf(g, 'Road Map - Pending').rows = [Object.assign(lifeRow('AA', '12/30/2026'), { 'Life began': '12/01/2026' })];
     await doImport(w, JSON.stringify(g)); clickNav(w, /^Spaces$|^Projects$/);
-    w.document.querySelector('td[data-col="Life Ends"] .date-reset').click();
+    w.document.querySelector('td[data-col="Life Ends"] .due-date-input').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
     const r = sheetOf(wbOf(w), 'Road Map - Pending').rows[0];
     if (r['Life Ends'] || r['Life span'] || r['Life began'] !== '12/01/2026') throw new Error(JSON.stringify(r));
     if (w.__errs.length) throw new Error(w.__errs[0]);

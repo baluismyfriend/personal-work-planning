@@ -267,6 +267,6 @@ No security-sensitive code changed (still no innerHTML / network APIs); the full
 - Devices with a mouse or trackpad now use the phone layout in a centred column (style.css, one media query string in script.js). Display only; no data or CSP change.
 - Tests: the default test device is now a wide touch screen; one Mac layout test added.
 
-## Update: date Reset on Mac (188 tests)
+## Update: clear dates on Mac (188 tests)
 
-- A Reset button shows under filled dates on mouse/trackpad devices. Text set with textContent; no new data paths.
+- With a date box selected, the Delete key clears it. No new data paths.

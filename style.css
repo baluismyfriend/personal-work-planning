@@ -1787,11 +1787,3 @@ html,body{height:100%;overflow:hidden;}
   .floating-add{right:calc(50% - 199px);}
   .backup-prompt{width:406px;}
 }
-
-/* Reset under a filled date: mouse devices only */
-.date-wrap{display:flex;flex-direction:column;flex:0 0 auto;min-width:0;}
-.date-reset{display:none;}
-@media (hover:hover) and (pointer:fine){
-  .date-reset{display:block;align-self:flex-start;margin-top:2px;padding:2px 4px;border:0;background:none;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;}
-  .date-reset[hidden]{display:none;}
-}
